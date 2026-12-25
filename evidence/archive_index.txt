@@ -1,0 +1,20 @@
+CRUMB CORP / ARCHIVE RECOVERY
+Case ID: CC-271
+Clearance: PUBLIC CHALLENGE EVIDENCE
+
+Investigation note:
+The archive index was damaged during a routine migration. The audit export
+contains several unrelated records and several records from the same relay.
+
+Recover the message by following these rules:
+1. Keep records whose source is relay-7.
+2. Keep only records marked ARCHIVED.
+3. Sort the remaining records by sequence number, lowest first.
+4. Each selected record contains one hexadecimal byte in the payload field.
+5. Decode the bytes using the single-byte mask documented in the incident
+   ticket: decimal 42. Apply the same operation to every byte.
+
+The result is a lowercase phrase. Wrap it in the challenge flag format:
+COOKIES{...}
+
+Do not assume every row in the audit export belongs to this incident.
